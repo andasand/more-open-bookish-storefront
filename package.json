@@ -1,1 +1,10 @@
-{"name":"open-book-store","private":true,"scripts":{"dev":"python run.py"}}
+{
+  "name": "open-book-store",
+  "private": true,
+  "scripts": {
+    "dev": "python run.py",
+    "build": "node cloudflare/build.mjs",
+    "test:cloudflare": "node --test cloudflare/worker.test.mjs"
+  },
+  "type": "module"
+}

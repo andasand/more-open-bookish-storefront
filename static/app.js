@@ -4,7 +4,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&
 const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 const date=value=>value?new Date(value.includes('T')?value:value.replace(' ','T')+'Z').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—';
 let token=null,user=null,catalog=[],category='All',authMode='login',route='shop',deskTab='customers',crm={customers:[],orders:[]},afterLogin=null,checkoutBusy=false,toastTimer;
-let cart=new Map(),pendingKey=null,pendingOwner=null;
+let cart=new Map(),pendingKey=null,pendingOwner=null,initialCatalog;
 try{const saved=JSON.parse(sessionStorage.getItem('openbook-bag')||'{}');cart=new Map((saved.items||[]).filter(([id,q])=>Number.isInteger(id)&&id>0&&Number.isInteger(q)&&q>0&&q<=100));pendingKey=saved.key||null;pendingOwner=saved.owner||null;}catch{}
 function persistCart(){sessionStorage.setItem('openbook-bag',JSON.stringify({items:[...cart],key:pendingKey,owner:pendingOwner}));}
 function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),5000);}
@@ -15,6 +15,7 @@ function clearPrivateViews(){
 }
 function closeDialogs(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());}
 async function api(path,options={}){
+ if(initialCatalog)await initialCatalog;
  const headers={...(options.body?{'Content-Type':'application/json'}:{}),...options.headers};
  if(token)headers.Authorization=`Bearer ${token}`;
  const response=await fetch(path,{...options,headers,cache:'no-store'});
@@ -232,5 +233,6 @@ $('about-demo').onclick=()=>{location.hash='crm';showRoute('crm');};
 window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(['shop','orders','crm'].includes(next))showRoute(next);});
 // Dialogs support Escape natively and close when their backdrop is selected.
 document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}}));
-loadCatalog().then(()=>showRoute(location.hash.slice(1)||'shop')).catch(error=>{$('products').innerHTML=`<div class="empty-state"><h2>We couldn’t open the collection.</h2><p>${esc(error.message)}</p><button class="secondary-button" id="reload-catalog">Try again</button></div>`;$('reload-catalog').onclick=()=>location.reload();});
+initialCatalog=loadCatalog();
+initialCatalog.then(()=>showRoute(location.hash.slice(1)||'shop')).catch(error=>{$('products').innerHTML=`<div class="empty-state"><h2>We couldn’t open the collection.</h2><p>${esc(error.message)}</p><button class="secondary-button" id="reload-catalog">Try again</button></div>`;$('reload-catalog').onclick=()=>location.reload();});
 updateHeader();

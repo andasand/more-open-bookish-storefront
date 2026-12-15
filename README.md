@@ -91,3 +91,7 @@ Browser checks also exercised filtering, empty search results, product details, 
 The demo launcher deliberately seeds known accounts and is for local exploration. Public deployment requires replacing those accounts, configuring HTTPS, secret management, login throttling, database migrations/backups, monitoring and recovery, and testing accessibility and load. Add a real payment integration only with verified provider callbacks and a payment/order state model. Freeze and audit dependency versions for the selected deployment. A hosted Python service would be needed to run FastAPI; a static host alone cannot run the backend.
 
 The full-stack app is independent of the illustrative short code excerpts in the Word assignment. `npm` is optional; `python run.py` is the supported portable entry point.
+
+## Free Cloudflare Pages deployment
+
+See [cloudflare/DEPLOY.md](cloudflare/DEPLOY.md) for the Pages + Functions + D1 hosted adapter, private per-browser demo workspaces, build settings, database schema and free-plan limits. The original FastAPI implementation above remains the local/coursework version.
