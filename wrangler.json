@@ -1,0 +1,17 @@
+{
+  "name": "more-open-bookish-storefront",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-15",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "more-open-bookish-storefront",
+      "database_id": "99a9c79a-e530-4859-96a5-bb1583ebffd0"
+    }
+  ],
+  "env": {
+    "preview": {
+      "d1_databases": []
+    }
+  }
+}
