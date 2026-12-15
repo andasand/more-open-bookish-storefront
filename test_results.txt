@@ -1,0 +1,23 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_authentication_and_ownership (test_shop.ShopTests.test_authentication_and_ownership) ... ok
+test_concurrent_orders_do_not_oversell (test_shop.ShopTests.test_concurrent_orders_do_not_oversell) ... ok
+test_crm_metrics_do_not_duplicate_values_for_notes (test_shop.ShopTests.test_crm_metrics_do_not_duplicate_values_for_notes) ... ok
+test_crm_routes_are_staff_only (test_shop.ShopTests.test_crm_routes_are_staff_only) ... ok
+test_customer_can_only_cancel_own_order_once (test_shop.ShopTests.test_customer_can_only_cancel_own_order_once) ... ok
+test_duplicate_retry_and_payload_conflict (test_shop.ShopTests.test_duplicate_retry_and_payload_conflict) ... ok
+test_expired_and_tampered_tokens (test_shop.ShopTests.test_expired_and_tampered_tokens) ... ok
+test_failed_order_rolls_back_every_line (test_shop.ShopTests.test_failed_order_rolls_back_every_line) ... ok
+test_idempotency_key_is_scoped_to_account (test_shop.ShopTests.test_idempotency_key_is_scoped_to_account) ... ok
+test_inventory_management_updates_catalog (test_shop.ShopTests.test_inventory_management_updates_catalog) ... ok
+test_product_permissions_and_cache (test_shop.ShopTests.test_product_permissions_and_cache) ... ok
+test_profile_updates_flow_into_crm (test_shop.ShopTests.test_profile_updates_flow_into_crm) ... ok
+test_sql_queries (test_shop.ShopTests.test_sql_queries) ... ok
+test_staff_notes_validation_and_privacy (test_shop.ShopTests.test_staff_notes_validation_and_privacy) ... ok
+test_status_and_restock (test_shop.ShopTests.test_status_and_restock) ... ok
+test_validation_and_server_pricing (test_shop.ShopTests.test_validation_and_server_pricing) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.411s
+
+OK

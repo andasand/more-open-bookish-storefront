@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="E-commerce-application" name="E commerce application">
+    <mxGraphModel page="1" pageWidth="1100" pageHeight="470" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" edge="1" parent="1" source="web" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="api" target="db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="api" target="auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="550" y="220" />
+              <mxPoint x="155" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="auth" target="stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="stock" target="commit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="web" value="Shop and staff interfaces&#10;HTML CSS JavaScript&#10;Catalog bag and CRM" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#EAF0F7;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="25" y="25" width="285" height="125" />
+        </mxCell>
+        <mxCell id="api" value="FastAPI&#10;Store and CRM APIs&#10;Tokens and staff access" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#E9F3EC;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="405" y="25" width="290" height="125" />
+        </mxCell>
+        <mxCell id="db" value="Relational database&#10;Users products and orders&#10;Order items and staff notes" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#FFF3D8;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="790" y="25" width="285" height="125" />
+        </mxCell>
+        <mxCell id="auth" value="Validate token&#10;and quantities" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#EAF0F7;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="25" y="310" width="260" height="105" />
+        </mxCell>
+        <mxCell id="stock" value="Read prices&#10;Reserve stock" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#E9F3EC;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="420" y="310" width="260" height="105" />
+        </mxCell>
+        <mxCell id="commit" value="Commit order&#10;or roll back all changes" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#FFF3D8;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="815" y="310" width="260" height="105" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="CRM-team-collaboration" name="CRM team collaboration">
+    <mxGraphModel page="1" pageWidth="1100" pageHeight="540" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" edge="1" parent="1" source="architect" target="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="187" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="developers" target="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="912" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="pm" target="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="187" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="testers" target="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#40566D;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="912" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="architect" value="Architect&#10;Contracts and testable targets" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#EAF0F7;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="25" y="25" width="325" height="105" />
+        </mxCell>
+        <mxCell id="developers" value="Developers&#10;Code unit tests and fixes" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#E9F3EC;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="750" y="25" width="325" height="105" />
+        </mxCell>
+        <mxCell id="shared" value="Shared quality decisions&#10;Acceptance criteria and test plans&#10;Defects evidence and release reviews" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#FFF3D8;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="300" y="215" width="500" height="115" />
+        </mxCell>
+        <mxCell id="pm" value="Project manager&#10;Schedule and test capacity" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#EAF0F7;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="25" y="420" width="325" height="105" />
+        </mxCell>
+        <mxCell id="testers" value="Testers&#10;Early risks and regression tests" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=24;spacing=8;fillColor=#E9F3EC;strokeColor=#526D82;strokeWidth=1.5;">
+          <mxGeometry as="geometry" x="750" y="420" width="325" height="105" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
