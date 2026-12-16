@@ -39,4 +39,4 @@ Tig and Nala cycle through watching birds, stretching, chasing, a playful tussle
 ## Personal corners and companions
 Tig and Nala are the visible café residents. The family display and visitor companion form are currently removed to keep the café simpler. The companion module is not loaded. Its implementation remains in the repository for possible future use; saved visitor companion data is left untouched in browser storage.
 
-Make this space yours remembers the café mood (sky, cream, evening), reading size, and companion visibility. Make it quiet turns off audio and pauses the two resident cats. This is a direct preference panel, not an AI agent. The notepad, drawpad, literary shelf, storefront and customer management portal remain available.
+The personal mood/color/reading-size panel is also on hold; the café uses its default UN-style blue. The preference module is not loaded and previous browser preferences are left untouched but are not applied. Sound controls and the resident-cat pause control remain available, along with the notepad, drawpad, literary shelf, storefront and customer management portal.
