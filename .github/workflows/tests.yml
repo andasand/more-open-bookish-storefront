@@ -23,7 +23,11 @@ jobs:
         with:
           node-version: "22"
       - name: Check browser JavaScript
-        run: node --check static/app.js
+        run: |
+          node --check static/app.js
+          node --check static/cafe.js
+      - name: Test newspaper source validation
+        run: python -m unittest discover -s scripts -p test_news.py -v
       - name: Test the Cloudflare adapter
         run: npm run test:cloudflare
       - name: Build the Pages deployment

@@ -1,6 +1,10 @@
 # More Open Bookish Storefront
 
-We help you make your activities more open bookish!
+A virtual coffee house with a little storefront: coffee, cats, optional soundscapes, a private aspirations notebook, and **More Open Bookish Times**.
+
+[Visit the café](https://more-open-bookish-storefront.pages.dev/) · [Café features and daily-paper operations](CAFE.md)
+
+The shop and integrated customer desk remain available. Shared conversations and live AI assistance are future integrations; the current tables offer private reflection.
 
 ## Open Book Store with integrated CRM
 

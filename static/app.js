@@ -115,11 +115,14 @@ async function renderOrders(){
  }catch(error){$('order-list').innerHTML=`<div class="empty-state"><p>${esc(error.message)}</p><button class="primary-button" data-login-orders>Sign in</button></div>`;}
 }
 async function showRoute(next){
- if(!['shop','orders','crm'].includes(next))next='shop';
+ const anchor=['newsstand','reading','tables'].includes(next)?next:null;
+ if(anchor)next='cafe';
+ if(!['cafe','shop','orders','crm'].includes(next))next='cafe';
  route=next;
  if(next!=='shop'&&(!user||(next==='crm'&&!user.is_admin))){requireLogin(()=>showRoute(next),next==='crm');return;}
- for(const view of ['shop','orders','crm'])$(`${view}-view`).hidden=view!==next;
+ for(const view of ['cafe','shop','orders','crm'])$(`${view}-view`).hidden=view!==next;
  document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===next));
+ if(anchor)requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({block:'start'}));
  if(next==='orders')await renderOrders();
  if(next==='crm')await refreshCRM();
 }
@@ -230,9 +233,10 @@ document.addEventListener('change',async event=>{
  try{await api(`/api/orders/${id}/status`,{method:'PATCH',body:JSON.stringify({status:value})});await refreshCRM();await loadCatalog();toast('Order status updated.');}catch(error){toast(error.message);event.target.disabled=false;event.target.value='';}
 });
 $('about-demo').onclick=()=>{location.hash='crm';showRoute('crm');};
-window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(['shop','orders','crm'].includes(next))showRoute(next);});
+window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(['cafe','shop','orders','crm','newsstand','reading','tables'].includes(next))showRoute(next);});
 // Dialogs support Escape natively and close when their backdrop is selected.
 document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}}));
+showRoute(location.hash.slice(1)||'cafe');
 initialCatalog=loadCatalog();
-initialCatalog.then(()=>showRoute(location.hash.slice(1)||'shop')).catch(error=>{$('products').innerHTML=`<div class="empty-state"><h2>We couldn’t open the collection.</h2><p>${esc(error.message)}</p><button class="secondary-button" id="reload-catalog">Try again</button></div>`;$('reload-catalog').onclick=()=>location.reload();});
+initialCatalog.then(()=>showRoute(location.hash.slice(1)||'cafe')).catch(error=>{$('products').innerHTML=`<div class="empty-state"><h2>We couldn’t open the collection.</h2><p>${esc(error.message)}</p><button class="secondary-button" id="reload-catalog">Try again</button></div>`;$('reload-catalog').onclick=()=>location.reload();});
 updateHeader();
