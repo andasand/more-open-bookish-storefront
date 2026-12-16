@@ -37,6 +37,6 @@ UN-style sky blue is #009EDB; darker #00658F supports readable buttons and text.
 Tig and Nala cycle through watching birds, stretching, chasing, a playful tussle, grooming, and napping inside their own stage. They do not cover or intercept notebook controls. The pause buttons share the existing saved motion preference; reduced-motion settings suppress animation. Cat actions pause while the page is hidden.
 
 ## Personal corners and companions
-Residents include Tig and Nala, plus Mama and puppies Comet, Reborn, and Night. Visitors can name up to eight additional cat or dog companions, including puppies. Companions are browser-local, not shared presence or public profiles. Names render as text, without HTML interpretation. Removing a companion has an Undo option.
+Tig and Nala are the visible café residents. The family display and visitor companion form are currently removed to keep the café simpler. The companion module is not loaded. Its implementation remains in the repository for possible future use; saved visitor companion data is left untouched in browser storage.
 
-Make this space yours remembers the café mood (sky, cream, evening), reading size, and companion visibility. Make it quiet turns off audio and pauses companion animations. This is a direct preference panel, not an AI agent; no model service or paid API is connected. Four pet model tests cover residents, saved identities, validation, and limits.
+Make this space yours remembers the café mood (sky, cream, evening), reading size, and companion visibility. Make it quiet turns off audio and pauses the two resident cats. This is a direct preference panel, not an AI agent. The notepad, drawpad, literary shelf, storefront and customer management portal remain available.
