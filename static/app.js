@@ -119,7 +119,7 @@ async function showRoute(next){
  if(anchor)next='cafe';
  if(!['cafe','shop','orders','crm'].includes(next))next='cafe';
  route=next;
- if(next!=='shop'&&(!user||(next==='crm'&&!user.is_admin))){requireLogin(()=>showRoute(next),next==='crm');return;}
+ if(['orders','crm'].includes(next)&&(!user||(next==='crm'&&!user.is_admin))){requireLogin(()=>showRoute(next),next==='crm');return;}
  for(const view of ['cafe','shop','orders','crm'])$(`${view}-view`).hidden=view!==next;
  document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===next));
  if(anchor)requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({block:'start'}));
