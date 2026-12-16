@@ -7,7 +7,7 @@ A little company. An open book.
 - Opt-in synthesized waterfall, fire, birds, cat calls, and café hum. No autoplay; switching tabs stops sound.
 - Three private reflection tables, a browser-local notebook saved on request, and fixed reflection prompts.
 - Six Open Book concept cards.
-- An unhurried literary shelf with The Paris Review interviews/essays, a Ray Bradbury collection link, and an original AI-assisted café story. External links go to original publishers or the official author site; access may vary. Do not reproduce copyrighted story texts without permission.
+- An unhurried literary shelf with The Paris Review interviews/essays, a Ray Bradbury collection link, and session selections of public-domain poems and fables. External links go to original publishers or the official author site; access may vary. Do not reproduce copyrighted story texts without permission.
 - Original storefront and integrated customer desk, including orders, customer notes, and inventory.
 
 ## Literary shelf and paused news
@@ -16,7 +16,7 @@ The newsstand navigation now opens Stories for today & tomorrow. The old #newsst
 The newspaper workflow has no schedule or push trigger and no publishing permissions. Manual runs display a paused notice only. Previous edition files and feed utilities remain in source as historical material; the café no longer fetches or displays them. To restore daily news later, make an explicit editorial and configuration change.
 
 ## Current boundaries
-No live multi-user chat, human booking, or AI model connection. Tables offer private reflection. Notebook text is stored only in this browser, not in CRM, and is not sent to staff or AI. Fixed prompts and AI-assisted original fiction are labeled.
+No live multi-user chat, human booking, or AI model connection. Tables offer private reflection. Notebook text is stored only in this browser, not in CRM, and is not sent to staff or AI. Fixed reflection prompts are labeled; literary texts credit their authors and source editions.
 
 ## Deployment and verification
 https://more-open-bookish-storefront.pages.dev/
@@ -50,3 +50,10 @@ The SVG fill and countdown update once a second. Reduced-motion preferences turn
 The Demo visits button opens two explicitly fictional sample profiles, Maya Chen and Leo Martins. Each has virtual coffee orders, a saved notepad, a vector drawing, a scripted reading list, and a visit timeline. Replay scripted visit walks through the sample events and saves that profile's finished snapshot in browser storage.
 
 These are not real registered customers, actual external reading measurements, or live visitor counts. The records use their own storage key, openbook-cafe-fictional-visits, and never overwrite personal notes, personal drawings, the live coffee clock, or backend customer records. External links remain publisher links; a scripted read status does not prove somebody opened or finished a publisher's article. Four model tests cover separate identities, saved data, replay isolation, and invalid records.
+
+## Poems and stories for each session
+The original AI-assisted café fiction is replaced with a session reading shelf. The first selection includes Emily Dickinson's Hope is the thing with feathers. Three Dickinson poems and two Aesop fables rotate locally; complete texts use the attributed early public-domain editions linked on each card. Punctuation follows those editions and can differ from later collections. The Paris Review and Bradbury links remain.
+
+A reading session is scoped to the tab and remains stable through refreshes. A new tab session, or a return after thirty minutes away, advances both poem and story without immediately repeating either. Visible-tab heartbeats keep a long reading visit stable. Nothing switches mid-reading on a clock while the tab is visible. Selection state is separate from personal notes, drawings, coffee clocks, and fictional demo profiles.
+
+Five model tests cover first selection, refresh stability, rotation through the collection, idle expiry and corrupt storage. The fictional Maya demo now reads Dickinson instead of the retired café story. Stored outdated demo examples are regenerated if their retired reading id is no longer valid; personal work is untouched.
