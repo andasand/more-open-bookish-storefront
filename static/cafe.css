@@ -51,3 +51,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes cat-groom{0%,100%{transform:rotate(0)}35%,70%{transform:rotate(14deg) scaleY(.9)}}
 @media(prefers-reduced-motion:reduce){.resident-cat,.tussle-cloud{animation:none!important}}
 @media(max-width:650px){.resident-cat>span{font-size:48px}.cat-playground{height:180px}.cat-controls button{flex:1}.notebook>div{min-width:0}.pad-actions button{flex:1;min-width:110px}}
+
+.family-corner,.your-companions{border-top:1px solid #b8d6e9;padding-top:24px;margin-top:28px}
+.companion-grid{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0}.companion-card{background:#fcfeff;border:1px solid #b8d6e9;border-radius:15px;min-width:130px;max-width:180px;padding:14px;text-align:center;overflow-wrap:anywhere}.companion-hello{display:flex;align-items:center;flex-direction:column;gap:6px;background:none;color:#174566;width:100%}.companion-hello span{display:inline-block;font-size:58px;animation:companion-sway 5s ease-in-out infinite}.companion-card.puppy span{font-size:43px}.companion-hello small{font-size:12px}.companion-card.greeting span{animation:companion-hop 1.5s infinite}
+.pet-form{display:flex;flex-wrap:wrap;gap:15px;align-items:end}.pet-form label{flex:1;min-width:150px}.pet-form .puppy-choice{display:flex;flex-direction:row;align-items:center;min-width:90px;gap:8px}.puppy-choice input{width:auto}
+.pause-cats .companion-motion{animation-play-state:paused!important}
+.experience{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:#e3f2fc}.experience-options{display:grid;gap:12px}.experience-options label{margin:0}.experience-options .motion-control{display:flex;flex-direction:row;align-items:center;gap:10px}.companions-off .cat-corner{display:none}.companions-off .cat-motion{visibility:hidden}
+.comfortable-reading #cafe-view p{font-size:18px}.comfortable-reading #cafe-view .cafe-caption{font-size:15px}
+body[data-cafe-mood=cream] #cafe-view{background:#fbf5e9;color:#593d30}
+body[data-cafe-mood=cream] .cafe-ribbon,body[data-cafe-mood=cream] .experience,body[data-cafe-mood=cream] .atmosphere,body[data-cafe-mood=cream] .notebook aside{background:#eee5d4}
+body[data-cafe-mood=cream] .coffee-menu button,body[data-cafe-mood=cream] .concept-grid article,body[data-cafe-mood=cream] .table-grid button,body[data-cafe-mood=cream] .notebook,body[data-cafe-mood=cream] .cafe-original{background:#fffaf1}
+body[data-cafe-mood=cream] .newsstand{background:#f4eddf}
+body[data-cafe-mood=evening] #cafe-view{background:#dce5f4;color:#223954}
+body[data-cafe-mood=evening] .experience,body[data-cafe-mood=evening] .atmosphere,body[data-cafe-mood=evening] .notebook aside,body[data-cafe-mood=evening] .cafe-ribbon{background:#c5d5ed}
+body[data-cafe-mood=evening] .newsstand{background:#d0dff1}
+@keyframes companion-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes companion-hop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.companion-motion{animation:none!important}}
+@media(max-width:650px){.experience{grid-template-columns:1fr;gap:24px}.pet-form label,.pet-form button{width:100%}.companion-card{min-width:105px;flex:1}}

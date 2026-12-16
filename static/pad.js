@@ -35,10 +35,11 @@ canvas.addEventListener('keydown',e=>{
 $('draw-undo').onclick=()=>{finish();if(model.undo())changed('Last change undone. Save to keep this version.');render();};
 $('draw-redo').onclick=()=>{finish();if(model.redo())changed();render();};
 $('draw-clear').onclick=()=>{finish();model.clear();changed('Pad cleared. Undo can restore it until you leave this page. Save to replace the stored drawing.');render();};
-$('save-drawing').onclick=()=>{finish();try{localStorage.setItem('openbook-cafe-drawing',model.serialize());dirty=false;status.textContent='Drawing saved in this browser · '+model.strokes.length+' strokes. Not sent to staff or AI.';}catch{status.textContent='Browser storage is full or unavailable. Download a PNG to keep a copy.';}};
+$('save-drawing').onclick=()=>{finish();try{localStorage.setItem('openbook-cafe-drawing',model.serialize());dirty=false;status.textContent='Drawing saved in this browser · '+model.strokes.length+(model.strokes.length===1?' stroke.':' strokes.')+' Not sent to staff or AI.';}catch{status.textContent='Browser storage is full or unavailable. Download a PNG to keep a copy.';}};
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 $('download-notes').onclick=()=>download(new Blob([$('cafe-notes').value],{type:'text/plain;charset=utf-8'}),'open-bookish-notes.txt');
 $('download-drawing').onclick=()=>{finish();const out=document.createElement('canvas');out.width=WIDTH;out.height=HEIGHT;render(out.getContext('2d'),false);out.toBlob(blob=>{if(blob)download(blob,'open-bookish-drawing.png');else status.textContent='The drawing could not be exported. Please save it in this browser.';},'image/png');};
 $('draw-size').oninput=()=>{$('draw-size-value').textContent=$('draw-size').value;};
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 render();
+$('drawpad-tab').disabled=false;

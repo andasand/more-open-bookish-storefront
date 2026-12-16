@@ -28,8 +28,10 @@ jobs:
           node --check static/cafe.js
           node --check static/pad.js
           node --check static/cats.js
+          node --check static/pets.js
+          node --check static/experience.js
       - name: Test drawing persistence and history
-        run: node --test static/pad-model.test.mjs
+        run: node --test static/pad-model.test.mjs static/pet-model.test.mjs
       - name: Test newspaper source validation
         run: python -m unittest discover -s scripts -p test_news.py -v
       - name: Test the Cloudflare adapter

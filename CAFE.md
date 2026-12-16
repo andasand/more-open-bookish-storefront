@@ -34,4 +34,9 @@ Six model tests cover serialization, clear/undo/redo, branching history, validat
 ## Blue palette and resident cats
 UN-style sky blue is #009EDB; darker #00658F supports readable buttons and text. The current Mama & Seven source inspected during this change has an earthy palette rather than a matching blue token, so this shade is an explicit design choice rather than a claimed exact match.
 
-Tig and Beans cycle through watching birds, stretching, chasing, a playful tussle, grooming, and napping inside their own stage. They do not cover or intercept notebook controls. The pause buttons share the existing saved motion preference; reduced-motion settings suppress animation. Cat actions pause while the page is hidden.
+Tig and Nala cycle through watching birds, stretching, chasing, a playful tussle, grooming, and napping inside their own stage. They do not cover or intercept notebook controls. The pause buttons share the existing saved motion preference; reduced-motion settings suppress animation. Cat actions pause while the page is hidden.
+
+## Personal corners and companions
+Residents include Tig and Nala, plus Mama and puppies Comet, Reborn, and Night. Visitors can name up to eight additional cat or dog companions, including puppies. Companions are browser-local, not shared presence or public profiles. Names render as text, without HTML interpretation. Removing a companion has an Undo option.
+
+Make this space yours remembers the café mood (sky, cream, evening), reading size, and companion visibility. Make it quiet turns off audio and pauses companion animations. This is a direct preference panel, not an AI agent; no model service or paid API is connected. Four pet model tests cover residents, saved identities, validation, and limits.
