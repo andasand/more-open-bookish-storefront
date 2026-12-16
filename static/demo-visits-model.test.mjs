@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {VISITORS,makeVisit,parseVisits} from './demo-visits-model.mjs';
+test('two distinct visitors have coffee, notes, drawings and readings',()=>{for(const p of VISITORS){const v=makeVisit(p.id,1800000);assert.ok(v.coffees.length);assert.ok(v.note.length);assert.ok(v.drawing.length);assert.ok(v.readings.length);}assert.notDeepEqual(makeVisit('maya',1800000),makeVisit('leo',1800000));});
+test('visitor records survive reload without mixing notes',()=>{const visits=VISITORS.map(v=>makeVisit(v.id,1800000));const restored=parseVisits(JSON.stringify({version:1,visits}));assert.deepEqual(restored,visits);assert.notEqual(restored[0].note,restored[1].note);});
+test('replaying a visit does not mutate the other visitor or seed templates',()=>{const first=makeVisit('maya',1800000),other=makeVisit('leo',1800000);first.note='A revised demo note';const replay=makeVisit('maya',2400000);assert.notEqual(replay.note,first.note);assert.equal(other.id,'leo');assert.notEqual(replay.generatedAt,first.generatedAt);});
+test('unknown visitors, duplicate identities and invalid saved drawings are rejected',()=>{assert.throws(()=>makeVisit('unknown'));const visits=[makeVisit('maya',1800000),makeVisit('maya',1800000)];assert.throws(()=>parseVisits(JSON.stringify({version:1,visits})));const valid=VISITORS.map(v=>makeVisit(v.id,1800000));valid[0].drawing[0].color='bad';assert.throws(()=>parseVisits(JSON.stringify({version:1,visits:valid})));});

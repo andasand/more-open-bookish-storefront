@@ -45,3 +45,8 @@ The personal mood/color/reading-size panel is also on hold; the café uses its d
 A compact bottom-right cup drains over thirty minutes of elapsed wall-clock time. It begins on the first café visit. Selecting a coffee or pressing Refill creates a fresh cup. The start time is saved locally so reloads and background tabs do not reset the progress; it remains empty until the visitor refills. It can be minimized while the timer continues.
 
 The SVG fill and countdown update once a second. Reduced-motion preferences turn off visual transitions and steam animation. Four timing tests verify full/half/empty levels, reload continuity, refill behavior, and invalid saved clocks. No backend, purchase, payment, or notification is involved.
+
+## Fictional demo visits
+The Demo visits button opens two explicitly fictional sample profiles, Maya Chen and Leo Martins. Each has virtual coffee orders, a saved notepad, a vector drawing, a scripted reading list, and a visit timeline. Replay scripted visit walks through the sample events and saves that profile's finished snapshot in browser storage.
+
+These are not real registered customers, actual external reading measurements, or live visitor counts. The records use their own storage key, openbook-cafe-fictional-visits, and never overwrite personal notes, personal drawings, the live coffee clock, or backend customer records. External links remain publisher links; a scripted read status does not prove somebody opened or finished a publisher's article. Four model tests cover separate identities, saved data, replay isolation, and invalid records.

@@ -85,3 +85,15 @@ dialog{z-index:60}
 @keyframes cup-steam{0%,100%{opacity:.3;transform:translateY(2px)}50%{opacity:.8;transform:translateY(-2px)}}
 @media(max-width:650px){.coffee-dock{right:10px;bottom:10px;width:110px;padding:9px 7px}.coffee-glass{width:78px;height:88px}.coffee-dock-label{font-size:11px}.coffee-countdown{font-size:10px}.coffee-refill{padding:5px 12px}.coffee-minimize{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#coffee-liquid{transition:none}.coffee-cup-steam{animation:none}}
+
+.demo-visits-modal{width:min(1050px,96vw);max-width:1050px;max-height:88vh;overflow:auto}
+.demo-disclosure{padding:15px;background:#eaf4fc;border-radius:10px;font-size:14px;color:#174566}
+.demo-visitor-picker{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.demo-visitor-picker button[aria-pressed=true]{background:#00658f;color:white;border-color:#00658f}
+.demo-visit-heading{display:flex;gap:20px;justify-content:space-between;align-items:center}.demo-visit-heading h3{font-size:30px;margin-bottom:8px}.demo-visit-heading p{margin-bottom:0}
+.demo-visit-stats{padding:14px 0;border-top:1px solid #c9dfee;border-bottom:1px solid #c9dfee;color:#174566;font-size:14px;margin-top:25px}
+.demo-visit-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:32px}.demo-visit-grid h3{margin:24px 0 14px}.demo-note{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f8fd;padding:20px;border:1px solid #c9dfee;border-radius:10px;font:16px/1.8 Georgia,serif}
+#demo-drawing{display:block;width:100%;height:auto;border:1px solid #c9dfee;border-radius:10px;background:white}
+.demo-readings li{margin-bottom:14px}.demo-readings a{text-decoration:underline;color:#00658f}.demo-readings small{display:block;color:#526d7d;margin-top:4px}
+.demo-timeline{list-style:none;padding:0}.demo-timeline li{display:grid;grid-template-columns:74px 1fr;gap:14px;border-left:2px solid #9dd5f0;padding:0 0 22px 14px;font-size:14px}.demo-timeline time{font-size:12px;color:#526d7d}
+#demo-visit-status{font-size:13px;color:#526d7d;margin:20px 0 0}
+@media(max-width:650px){.demo-visits-modal{padding:22px}.demo-visit-grid{grid-template-columns:1fr;gap:10px}.demo-visit-heading{display:block}.demo-visit-heading button{margin-top:16px}.demo-timeline li{grid-template-columns:65px 1fr;gap:8px}}
