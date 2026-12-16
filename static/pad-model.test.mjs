@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseDrawing,createDrawing} from './pad-model.mjs';
+const mark={color:'#009edb',width:4,points:[[10,20],[25,35]]};
+test('drawing survives a serialized reload',()=>{const a=createDrawing();a.add(mark);assert.deepEqual(createDrawing(parseDrawing(a.serialize())).strokes,[mark]);});
+test('undo and redo restore a cleared drawing',()=>{const a=createDrawing();a.add(mark);a.clear();assert.equal(a.strokes.length,0);a.undo();assert.deepEqual(a.strokes,[mark]);a.redo();assert.equal(a.strokes.length,0);});
+test('a new stroke after undo discards the redo branch',()=>{const a=createDrawing();a.add(mark);a.undo();a.add({...mark,color:'#123456'});assert.equal(a.canRedo,false);});
+test('invalid versions and out-of-bounds strokes are rejected',()=>{assert.throws(()=>parseDrawing('{"version":2,"strokes":[]}'));assert.throws(()=>createDrawing().add({...mark,points:[[-1,20]]}));assert.throws(()=>createDrawing().add({...mark,color:'url(bad)'}));});
+test('stroke input is copied rather than retaining mutable draft points',()=>{const a=createDrawing(),input={...mark,points:[[5,6]]};a.add(input);input.points[0][0]=900;assert.equal(a.strokes[0].points[0][0],5);});
+test('stroke and point limits fail without replacing the drawing',()=>{const a=createDrawing();for(let i=0;i<250;i++)a.add(mark);assert.throws(()=>a.add(mark));assert.equal(a.strokes.length,250);});

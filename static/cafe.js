@@ -14,7 +14,7 @@ if(cup&&Array.from(document.querySelectorAll('[data-coffee]')).some(b=>b.dataset
 document.querySelectorAll('[data-coffee]').forEach(button=>button.addEventListener('click',()=>{chooseCup(button.dataset.coffee);save('cup',button.dataset.coffee);}));
 byId('save-notebook').addEventListener('click',()=>{byId('notebook-status').textContent=save('notes',notes.value)?'Saved in this browser only. Not sent to staff or AI. Shared devices may expose this notebook.':'Browser storage is unavailable. Keep a copy before you leave this page.';});
 notes.addEventListener('input',()=>{byId('notebook-status').textContent='You have unsaved changes. Save to keep these thoughts in this browser.';});
-function bringToNotebook(title,prompt){byId('table-heading').textContent=title;byId('table-prompt').textContent=prompt;location.hash='tables';notes.focus({preventScroll:true});}
+function bringToNotebook(title,prompt){byId('notepad-tab')?.click();byId('table-heading').textContent=title;byId('table-prompt').textContent=prompt;location.hash='tables';notes.focus({preventScroll:true});}
 document.querySelectorAll('[data-table]').forEach(button=>button.addEventListener('click',()=>bringToNotebook(button.dataset.table,button.querySelector('p').textContent)));
 document.querySelectorAll('[data-concept]').forEach(button=>button.addEventListener('click',()=>bringToNotebook(button.dataset.concept,button.closest('article').querySelector('p').textContent)));
 const prompts=['What is one thing you wish you could ask about more openly?','What would a kind, manageable next step look like?','Which assumption could you test with a small experiment?','Who might have a different perspective that would help?','What is already working that you would like to protect?'];

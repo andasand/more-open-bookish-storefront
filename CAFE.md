@@ -23,3 +23,15 @@ https://more-open-bookish-storefront.pages.dev/
 The shop and customer desk use the same existing APIs. wrangler.json owns the production D1 binding; preview has no database binding. The original FastAPI backend remains available locally.
 
 CI runs the 16 Python and 14 adapter regressions plus five retained feed tests, checks both browser scripts, and builds Pages. Browser checks should cover the four coffee choices, reading links and reflection buttons, absence of headlines, notebook persistence, and shop/CRM navigation.
+
+## Notepad and drawpad
+The private notebook offers Notepad and Drawpad tabs. Text and editable drawing strokes save separately in browser local storage only when Save is selected. Previous text notes are preserved. Download exports a text file or PNG; the PNG does not retain editable stroke history.
+
+The canvas supports mouse, touch, stylus and keyboard drawing. Space toggles the pen; arrow keys move or draw, Shift increases the step. Pen, eraser, colors, width, undo, redo and reversible clearing are available. Drawing limits bound local storage use; quota failures show a download alternative. It is one notepad and one drawing per browser, without account or cross-device sync. Clearing browser storage removes saved work.
+
+Six model tests cover serialization, clear/undo/redo, branching history, validation, input copying, and limits.
+
+## Blue palette and resident cats
+UN-style sky blue is #009EDB; darker #00658F supports readable buttons and text. The current Mama & Seven source inspected during this change has an earthy palette rather than a matching blue token, so this shade is an explicit design choice rather than a claimed exact match.
+
+Tig and Beans cycle through watching birds, stretching, chasing, a playful tussle, grooming, and napping inside their own stage. They do not cover or intercept notebook controls. The pause buttons share the existing saved motion preference; reduced-motion settings suppress animation. Cat actions pause while the page is hidden.

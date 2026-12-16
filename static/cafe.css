@@ -24,3 +24,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .cafe-original summary{cursor:pointer;color:#254c40;text-decoration:underline;text-underline-offset:5px;padding:10px 0}
 .cafe-original details>div{font:19px/1.9 Georgia,serif;padding-top:10px}
 .cafe-original summary:focus-visible{outline:3px solid #a74e36;outline-offset:4px}
+
+/* UN-style blue: accents use #009edb; text and action backgrounds use a darker blue. */
+:root{--un-blue:#009edb;--un-dark:#00658f;--ink:#174566;--green:#00658f;--soft:#e9f5fc;--paper:#f9fcff;--muted:#526d7d;--line:#d3e5f1;--coffee:#244b65;--cafe-paper:#f4faff;--cafe-green:#00658f}
+.announcement{background:#00658f}.brand-icon{background:#009edb}.eyebrow{color:#00658f}
+#cafe-view{color:#244b65;background:#f4faff}
+.cafe-ribbon{background:#e0f0fb}.cafe-scene{background:#d7eaf8;border-color:#e8f4fc;box-shadow:0 22px 50px #17456618}.scene-window{background:linear-gradient(#bde4fa,#eaf8ff);border-color:#8bb3ce}.scene-window:after{background:#8bb3ce}.scene-sign{color:#174566}
+.atmosphere,.notebook aside{background:#e4f1fa}.coffee-menu button,.table-grid button,.concept-grid article,.notebook,.cafe-original{background:#fcfeff;border-color:#c4ddec}.newsstand{background:#eaf4fc;border-color:#a8cbe2}.paper-masthead{border-color:#174566}.paper-grid article,.reading-nook{border-color:#b8d6e9}.coffee-menu button[aria-pressed=true]{outline-color:#009edb}
+.cafe-link,.paper-grid a,.event-shelf a{color:#00658f}.sound-controls input{accent-color:#009edb}.notebook textarea{color:#174566;background:repeating-linear-gradient(#fff,#fff 31px,#dbeaf5 32px);border-color:#bad7ea}
+.pad-tabs{display:flex;gap:8px;margin:22px 0 12px}.pad-tabs button{padding:11px 20px;border:1px solid #abcfe6;border-radius:8px;color:#174566;background:#edf6fd}.pad-tabs button[aria-selected=true]{background:#00658f;color:white;border-color:#00658f}
+.pad-actions{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.draw-tools{display:flex;flex-wrap:wrap;gap:15px;align-items:end}.draw-tools label{margin:0!important;flex:1;min-width:90px}.draw-tools input[type=color]{height:46px;width:100%;padding:5px}.draw-tools input[type=range]{width:100%;accent-color:#009edb}.draw-tools output{display:inline}
+#draw-canvas{width:100%;height:auto;aspect-ratio:5/3;background:#fff;border:2px solid #a8cee6;border-radius:8px;touch-action:none;cursor:crosshair;display:block}
+.cat-corner{padding-top:25px;padding-bottom:45px}.cat-playground{height:210px;position:relative;overflow:hidden;border:1px solid #b8d6e9;border-radius:18px;background:linear-gradient(#e8f6ff 0 78%,#c6e0f2 78%)}.cat-window{position:absolute;top:15px;right:10%;font-size:40px}.cat-toy{position:absolute;bottom:25px;left:55%;font-size:30px}.resident-cat{position:absolute;bottom:12px;background:none;padding:8px;z-index:2;color:#174566}.resident-cat>span{font-size:65px;display:block;line-height:1}.resident-cat small{display:block;font-size:12px;line-height:1.5}.tig{left:12%}.beans{left:70%}.tussle-cloud{position:absolute;left:39%;bottom:40px;font-size:36px;opacity:0;pointer-events:none}.cat-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}.cat-controls p{flex:1;min-width:220px;margin:0}
+[data-behavior=watch] .tig{animation:cat-birdwatch 6s infinite}
+[data-behavior=stretch] .tig,[data-behavior=stretch] .beans{animation:cat-stretch 4s infinite}
+[data-behavior=chase] .tig{animation:cat-chase-a 7s linear infinite}[data-behavior=chase] .beans{animation:cat-chase-b 7s linear infinite}
+[data-behavior=tussle] .tig{left:40%;animation:cat-tumble 2s ease-in-out infinite}[data-behavior=tussle] .beans{left:47%;animation:cat-tumble 2s ease-in-out infinite reverse}[data-behavior=tussle] .tussle-cloud{animation:cat-cloud 2s infinite}
+[data-behavior=groom] .beans{animation:cat-groom 3s infinite}[data-behavior=nap] .resident-cat{transform:translateY(18px) rotate(-12deg)}[data-behavior=nap] .resident-cat:after{content:'z z z';position:absolute;top:-8px;right:0;color:#00658f;font-size:16px}
+.pause-cats .resident-cat,.pause-cats .tussle-cloud{animation-play-state:paused!important}
+@keyframes cat-birdwatch{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-25px) rotate(-8deg)}}
+@keyframes cat-stretch{0%,100%{transform:scale(1)}45%,65%{transform:scaleX(1.3) scaleY(.75) translateY(12px)}}
+@keyframes cat-chase-a{0%,100%{left:8%;transform:scaleX(1)}45%{left:68%;transform:scaleX(1)}50%{left:68%;transform:scaleX(-1)}95%{left:8%;transform:scaleX(-1)}}
+@keyframes cat-chase-b{0%,100%{left:24%;transform:scaleX(1)}45%{left:82%;transform:scaleX(1)}50%{left:82%;transform:scaleX(-1)}95%{left:24%;transform:scaleX(-1)}}
+@keyframes cat-tumble{0%,100%{transform:translate(-16px,0) rotate(-20deg)}50%{transform:translate(15px,-14px) rotate(25deg)}}
+@keyframes cat-cloud{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.8;transform:scale(1.15)}}
+@keyframes cat-groom{0%,100%{transform:rotate(0)}35%,70%{transform:rotate(14deg) scaleY(.9)}}
+@media(prefers-reduced-motion:reduce){.resident-cat,.tussle-cloud{animation:none!important}}
+@media(max-width:650px){.resident-cat>span{font-size:48px}.cat-playground{height:180px}.cat-controls button{flex:1}.notebook>div{min-width:0}.pad-actions button{flex:1;min-width:110px}}
