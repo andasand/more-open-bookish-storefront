@@ -9,7 +9,7 @@ const notes=byId('cafe-notes');
 notes.value=read('notes');
 const savedCup=read('cup');
 const cup=({'Espresso':'Italian-style Espresso','House blend':'Guatemalan House Blend','Arabica selection':'Ethiopian Arabica'})[savedCup]||savedCup;
-function chooseCup(value){document.querySelectorAll('[data-coffee]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coffee===value)));byId('cup-status').textContent=value+' ☕ — your virtual cup is ready. Take your time.';}
+function chooseCup(value){document.querySelectorAll('[data-coffee]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coffee===value)));byId('cup-status').textContent=value+' ☕ — your virtual cup is ready. Take your time.';window.dispatchEvent(new CustomEvent('openbook:coffee',{detail:{name:value}}));}
 if(cup&&Array.from(document.querySelectorAll('[data-coffee]')).some(b=>b.dataset.coffee===cup))chooseCup(cup);
 document.querySelectorAll('[data-coffee]').forEach(button=>button.addEventListener('click',()=>{chooseCup(button.dataset.coffee);save('cup',button.dataset.coffee);}));
 byId('save-notebook').addEventListener('click',()=>{byId('notebook-status').textContent=save('notes',notes.value)?'Saved in this browser only. Not sent to staff or AI. Shared devices may expose this notebook.':'Browser storage is unavailable. Keep a copy before you leave this page.';});

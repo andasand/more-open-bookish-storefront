@@ -69,3 +69,19 @@ body[data-cafe-mood=evening] .newsstand{background:#d0dff1}
 @keyframes companion-hop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){.companion-motion{animation:none!important}}
 @media(max-width:650px){.experience{grid-template-columns:1fr;gap:24px}.pet-form label,.pet-form button{width:100%}.companion-card{min-width:105px;flex:1}}
+
+/* A small glass cup drains with real elapsed time; it never blocks the page. */
+.coffee-dock{position:fixed;right:18px;bottom:18px;width:142px;z-index:45;background:rgba(249,253,255,.96);border:1px solid #b8d6e9;border-radius:18px;padding:12px 10px 9px;text-align:center;box-shadow:0 8px 30px #17456622;color:#174566}
+.coffee-dock-label{font:13px/1.4 Georgia,serif;margin:0 0 3px;overflow-wrap:anywhere}
+.coffee-glass{display:block;width:104px;height:117px;margin:0 auto}
+#coffee-liquid{transition:y 1s linear,height 1s linear}
+.coffee-countdown{font-size:11px;font-variant-numeric:tabular-nums;margin:0 0 8px}
+.coffee-refill{background:#00658f;color:white;border-radius:20px;padding:7px 16px;font-size:12px}
+.coffee-minimize{background:none;color:#466b85;font-size:10px;margin:6px 0 0;padding:5px}
+.coffee-cup-steam{animation:cup-steam 5s ease-in-out infinite}
+.coffee-dock[data-empty=true] .coffee-cup-steam{opacity:0;animation:none}
+footer{padding-bottom:220px}
+dialog{z-index:60}
+@keyframes cup-steam{0%,100%{opacity:.3;transform:translateY(2px)}50%{opacity:.8;transform:translateY(-2px)}}
+@media(max-width:650px){.coffee-dock{right:10px;bottom:10px;width:110px;padding:9px 7px}.coffee-glass{width:78px;height:88px}.coffee-dock-label{font-size:11px}.coffee-countdown{font-size:10px}.coffee-refill{padding:5px 12px}.coffee-minimize{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#coffee-liquid{transition:none}.coffee-cup-steam{animation:none}}

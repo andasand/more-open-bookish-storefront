@@ -40,3 +40,8 @@ Tig and Nala cycle through watching birds, stretching, chasing, a playful tussle
 Tig and Nala are the visible café residents. The family display and visitor companion form are currently removed to keep the café simpler. The companion module is not loaded. Its implementation remains in the repository for possible future use; saved visitor companion data is left untouched in browser storage.
 
 The personal mood/color/reading-size panel is also on hold; the café uses its default UN-style blue. The preference module is not loaded and previous browser preferences are left untouched but are not applied. Sound controls and the resident-cat pause control remain available, along with the notepad, drawpad, literary shelf, storefront and customer management portal.
+
+## Thirty-minute glass coffee cup
+A compact bottom-right cup drains over thirty minutes of elapsed wall-clock time. It begins on the first café visit. Selecting a coffee or pressing Refill creates a fresh cup. The start time is saved locally so reloads and background tabs do not reset the progress; it remains empty until the visitor refills. It can be minimized while the timer continues.
+
+The SVG fill and countdown update once a second. Reduced-motion preferences turn off visual transitions and steam animation. Four timing tests verify full/half/empty levels, reload continuity, refill behavior, and invalid saved clocks. No backend, purchase, payment, or notification is involved.
