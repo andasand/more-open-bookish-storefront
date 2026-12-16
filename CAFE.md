@@ -2,31 +2,24 @@
 A little company. An open book.
 
 ## Available now
-- Café home with animated resident cats, reduced-motion support, and a pause control.
-- Espresso, house blend, seasonal blend, and Arabica virtual cups; no purchase required.
-- Opt-in, synthesized waterfall, fire, birds, cat calls, and café hum. These are illustrative browser sounds, not recordings. No autoplay; switching browser tabs stops sound.
+- Animated cats, reduced-motion support, and a pause control.
+- Ethiopian Arabica, Sumatran Robusta, Italian-style Espresso, and Guatemalan House Blend. Virtual cups are free; espresso describes preparation rather than Italian-grown beans.
+- Opt-in synthesized waterfall, fire, birds, cat calls, and café hum. No autoplay; switching tabs stops sound.
 - Three private reflection tables, a browser-local notebook saved on request, and fixed reflection prompts.
-- Six Open Book concept cards to bring into a notebook.
-- More Open Bookish Times: source-linked, dated RSS headlines and a permanent edition archive.
-- Original shop, bag, accounts, order processing, customer records, notes, order management, and inventory.
+- Six Open Book concept cards.
+- An unhurried literary shelf with The Paris Review interviews/essays, a Ray Bradbury collection link, and an original AI-assisted café story. External links go to original publishers or the official author site; access may vary. Do not reproduce copyrighted story texts without permission.
+- Original storefront and integrated customer desk, including orders, customer notes, and inventory.
 
-## Daily paper
-The newspaper workflow runs at 10:17 UTC daily, on manual dispatch, and when its publisher or workflow changes. GitHub scheduled runs are best effort and may be delayed; scheduled workflows in inactive public repositories may be disabled by GitHub. Enable them again in Actions if needed.
+## Literary shelf and paused news
+The newsstand navigation now opens Stories for today & tomorrow. The old #newsstand anchor remains compatible with existing bookmarks. Literary selection is editorial, not daily or automatically generated.
 
-It collects at most two recent, dated headlines per source from UN News, NASA, and Wikimedia Diff. Titles are shortened to 11 words, link to the publisher, and are not AI summaries. Publication dates and retrieval time are shown. Events currently link to organizers' calendars; event listings are not automatically curated.
+The newspaper workflow has no schedule or push trigger and no publishing permissions. Manual runs display a paused notice only. Previous edition files and feed utilities remain in source as historical material; the café no longer fetches or displays them. To restore daily news later, make an explicit editorial and configuration change.
 
-An edition is named by UTC date, written only once, committed into static/news/editions/, and indexed by date. Returning later the same day does not rewrite it. If all sources fail, the job fails and preserves the last available edition. Partial failure is visible. Editors may append correction notes to an edition's corrections array rather than silently changing its original headlines.
+## Current boundaries
+No live multi-user chat, human booking, or AI model connection. Tables offer private reflection. Notebook text is stored only in this browser, not in CRM, and is not sent to staff or AI. Fixed prompts and AI-assisted original fiction are labeled.
 
-The workflow validates feeds and builds the site before committing. It needs repository contents: write only to publish these edition files. It stores no credentials or API keys in source. Cloudflare's Git integration deploys updates; review Actions and Pages status if a new edition is late.
+## Deployment and verification
+https://more-open-bookish-storefront.pages.dev/
+The shop and customer desk use the same existing APIs. wrangler.json owns the production D1 binding; preview has no database binding. The original FastAPI backend remains available locally.
 
-## Intentionally not represented as finished
-There is no live multi-user chat, presence count, human booking, or AI model connection. Table prompts are private reflections, not messages sent to other visitors. A notebook stays in browser storage and is not part of the staff CRM. It does not follow you between devices. Avoid sensitive notes on shared devices.
-
-Next increments: shared rooms with identified human/AI speakers, explicit invitations and consent for assistance, moderation/reporting controls, and optional member projects and gatherings. Choose identity, retention, and service costs before adding these integrations.
-
-## Deployment
-The hosted edition is https://more-open-bookish-storefront.pages.dev/.
-wrangler.json is the source of truth for its production D1 binding; preview deployments have no database binding. For a different Cloudflare account, provision a database, run cloudflare/schema.sql, and replace the production database identifiers. The original FastAPI backend remains the local coursework implementation.
-
-## Verification
-The existing 16 Python and 14 hosted-adapter tests remain. Five feed tests cover source boundaries, dates, duplicate entries, title limits, and Atom feeds. CI checks both browser scripts and builds the complete Pages output. Live browser checks should cover café navigation, sound start/stop, notebook persistence, news archives, and a shopper order appearing in CRM.
+CI runs the 16 Python and 14 adapter regressions plus five retained feed tests, checks both browser scripts, and builds Pages. Browser checks should cover the four coffee choices, reading links and reflection buttons, absence of headlines, notebook persistence, and shop/CRM navigation.

@@ -7,7 +7,8 @@ function read(key,fallback=''){try{return localStorage.getItem('openbook-cafe-'+
 function save(key,value){try{localStorage.setItem('openbook-cafe-'+key,value);return true;}catch{return false;}}
 const notes=byId('cafe-notes');
 notes.value=read('notes');
-const cup=read('cup');
+const savedCup=read('cup');
+const cup=({'Espresso':'Italian-style Espresso','House blend':'Guatemalan House Blend','Arabica selection':'Ethiopian Arabica'})[savedCup]||savedCup;
 function chooseCup(value){document.querySelectorAll('[data-coffee]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coffee===value)));byId('cup-status').textContent=value+' ☕ — your virtual cup is ready. Take your time.';}
 if(cup&&Array.from(document.querySelectorAll('[data-coffee]')).some(b=>b.dataset.coffee===cup))chooseCup(cup);
 document.querySelectorAll('[data-coffee]').forEach(button=>button.addEventListener('click',()=>{chooseCup(button.dataset.coffee);save('cup',button.dataset.coffee);}));
@@ -60,38 +61,6 @@ byId('ambient-toggle').addEventListener('click',async()=>{
 sliders.forEach(s=>s.addEventListener('input',updateGains));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stopAudio();});
 window.addEventListener('pagehide',()=>{if(active)stopAudio();});
-// Read immutable daily editions produced by the scheduled publishing workflow.
-function safeURL(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch{return null;}}
-let editionIndex=null;
-async function displayEdition(id){
- const status=byId('edition-status'),paper=byId('newspaper');
- if(!/^\d{4}-\d{2}-\d{2}$/.test(id))return;
- status.textContent='Opening edition…';paper.replaceChildren();
- try{
- const response=await fetch('/static/news/editions/'+id+'.json',{cache:'no-cache'});if(!response.ok)throw Error('unavailable');const edition=await response.json();
- if(!Array.isArray(edition.items)||edition.date!==id)throw Error('invalid edition');
- status.textContent='Edition '+id+' · UTC · retrieved '+new Date(edition.generated_at).toLocaleString();
- const intro=document.createElement('p');intro.textContent='Source headlines, not AI summaries. Follow each link for the full story and context. Editions preserve what was collected on their date; article dates may be earlier.';paper.append(intro);
- const grid=document.createElement('div');grid.className='paper-grid';
- for(const item of edition.items){
- const url=safeURL(item.url);if(!url)continue;
- const article=document.createElement('article');article.innerHTML='<p class="paper-source">'+text(item.source)+'</p><h3><a target="_blank" rel="noopener noreferrer" href="'+text(url)+'">'+text(item.title)+'</a></h3><small>Published '+text(item.published_at?new Date(item.published_at).toLocaleDateString():'date unavailable')+'</small>';
- const button=document.createElement('button');button.className='cafe-link';button.textContent='Reflect on this story ↗';button.addEventListener('click',()=>bringToNotebook('From the newsstand',item.title+' — What does this bring to mind?'));article.append(button);grid.append(article);
- }
- paper.append(grid);
- if(edition.unavailable_sources?.length){const note=document.createElement('p');note.textContent='This edition could not retrieve: '+edition.unavailable_sources.join(', ')+'. Other sources appear above.';paper.append(note);}
- if(edition.corrections?.length){const note=document.createElement('p');note.textContent='Corrections: '+edition.corrections.join(' ');paper.append(note);}
- }catch{status.textContent='This edition could not be opened. Please try another date or return later.';}
-}
-byId('edition-select').addEventListener('change',e=>displayEdition(e.target.value));
-async function openNewsstand(){
- try{
- const response=await fetch('/static/news/index.json',{cache:'no-store'});if(!response.ok)throw Error('unavailable');editionIndex=await response.json();
- const editions=(editionIndex.editions||[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse();
- const select=byId('edition-select');select.replaceChildren();
- if(!editions.length){select.add(new Option('First edition pending',''));select.disabled=true;byId('edition-status').textContent='The first daily edition is being prepared. The world and events links below are available now.';return;}
- select.disabled=false;editions.forEach(d=>select.add(new Option(d+' · UTC',d)));await displayEdition(editions[0]);
- }catch{byId('edition-select').disabled=true;byId('edition-status').textContent='The newsstand is temporarily unavailable. You can still explore the event calendars below.';}
-}
-openNewsstand();
+// Curated reading is intentionally unhurried; there is no news feed or scheduler.
+document.querySelectorAll('[data-reading]').forEach(button=>button.addEventListener('click',()=>bringToNotebook(button.dataset.reading,button.dataset.question)));
 })();

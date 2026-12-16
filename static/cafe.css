@@ -16,3 +16,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cat-motion,.steam{animation:none!important}.coffee-menu button,.table-grid button{transition:none}}
 @media(max-width:950px){.header nav{order:3;width:100%;justify-content:center;font-size:13px}.cafe-hero{gap:30px}.coffee-menu,.concept-grid{grid-template-columns:repeat(2,1fr)}.cafe-scene{min-height:370px}.scene-shelf{font-size:23px;right:10px}.scene-sign{font-size:12px}.cafe-ribbon{gap:25px}.paper-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.cafe-hero,.atmosphere,.notebook{grid-template-columns:1fr}.cafe-section,.cafe-hero{padding:45px 6%}.cafe-scene{min-height:370px;max-width:440px;width:100%;box-sizing:border-box;margin:auto}.coffee-menu,.table-grid,.concept-grid,.paper-grid{grid-template-columns:1fr}.coffee-menu{grid-template-columns:1fr 1fr}.coffee-menu button{padding:18px}.coffee-menu strong{font-size:21px}.cafe-ribbon{flex-wrap:wrap;gap:16px;padding:20px;font-size:12px}.paper-tools{display:block}.notebook>div,.notebook aside{padding:24px}.sound-controls label{grid-template-columns:115px 1fr;gap:12px}.header-actions{margin-left:auto}.brand{font-size:20px}.brand-small{font-size:9px}}
+
+/* An unhurried literary shelf replaces the daily headlines. */
+.shelf-intro{max-width:760px;margin:30px auto;text-align:center}
+.literary-shelf .paper-grid{align-items:start}
+.cafe-original{max-width:780px;margin:35px auto 0;padding:35px;background:#fffaf1;border:1px solid #d9cbb6;border-radius:12px}
+.cafe-original summary{cursor:pointer;color:#254c40;text-decoration:underline;text-underline-offset:5px;padding:10px 0}
+.cafe-original details>div{font:19px/1.9 Georgia,serif;padding-top:10px}
+.cafe-original summary:focus-visible{outline:3px solid #a74e36;outline-offset:4px}

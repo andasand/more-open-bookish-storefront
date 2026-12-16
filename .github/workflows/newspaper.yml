@@ -1,47 +1,13 @@
-name: Daily More Open Bookish Times
+name: More Open Bookish Times (paused)
+# Daily news collection is retired while the café explores curated literature.
+# No schedule or push trigger; manual runs only explain the paused state.
 on:
-  schedule:
-    - cron: "17 10 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/publish_news.py
-      - .github/workflows/newspaper.yml
-
 permissions:
-  contents: write
-concurrency:
-  group: newspaper-edition
-  cancel-in-progress: false
+  contents: read
 jobs:
-  publish:
+  paused:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "22"
-      - name: Validate feed processing
-        run: python -m unittest discover -s scripts -p test_news.py -v
-      - name: Collect today's linked headlines
-        run: python scripts/publish_news.py
-      - name: Validate browser code and deployment build
-        run: |
-          node --check static/app.js
-          node --check static/cafe.js
-          npm run build
-      - name: Preserve edition in the repository
-        run: |
-          git config user.name "Open Bookish Newsstand"
-          git config user.email "newsstand@users.noreply.github.com"
-          git add static/news/
-          if git diff --cached --quiet; then
-            echo "Edition is already up to date."
-          else
-            git commit -m "Publish daily More Open Bookish Times edition"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+      - name: Daily news is paused
+        run: echo "The café now has a curated literary shelf. No news is fetched or published."
