@@ -99,3 +99,7 @@ The full-stack app is independent of the illustrative short code excerpts in the
 ## Free Cloudflare Pages deployment
 
 See [cloudflare/DEPLOY.md](cloudflare/DEPLOY.md) for the Pages + Functions + D1 hosted adapter, private per-browser demo workspaces, build settings, database schema and free-plan limits. The original FastAPI implementation above remains the local/coursework version.
+
+## Capstone-style project documentation
+
+See the [capstone dossier](docs/capstone/README.md) for the project question, evidence, requirements, architecture diagram, ethical and sustainability considerations, illustrative code, evaluation plan and reflection. This is a documentation framework; it does not imply course approval or validated deployment.
