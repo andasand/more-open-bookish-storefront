@@ -2,15 +2,19 @@
 
 [Back to capstone dossier](README.md)
 
-The following is a conceptual evidence map for the project, not a claim of deployment. Components and transitions must be confirmed against the existing artifacts or marked as planned/historical.
+The following conceptual interaction and data-boundary diagram is based on the repository's [café guide](../../CAFE.md), [CRM test plan](../../CRM_TEST_PLAN.md), and [deployment notes](../../cloudflare/DEPLOY.md). Confirm the storage boundary and deployment variant during evaluation; these arrows distinguish intended responsibilities, not a verified network trace.
 
 ```mermaid
-flowchart TD
-    N0["Visitor interface"] --> N1["Cafe and local notebook"]
-    N1["Cafe and local notebook"] --> N2["Shop API"]
-    N2["Shop API"] --> N3["SQLite records"]
-    N3["SQLite records"] --> N4["Role-restricted CRM"]
-    N4["Role-restricted CRM"]
+flowchart LR
+    V["Visitor"] --> UI["Storefront UI"]
+    UI --> Cafe["Cafe interactions"]
+    Cafe --> Notes["Local notebook state"]
+    UI --> Shop["Shop interface"]
+    Shop --> API["FastAPI shop API"]
+    API --> DB["SQLite records"]
+    Staff["Authorized staff"] --> CRM["CRM interface"]
+    CRM --> API
+    Notes -.-> Review["Validate local privacy boundary"]
 ```
 
-**Design decision:** prefer explicit boundaries and traceable inputs/outputs over introducing unnecessary new components; review alternatives against the research question, requirements, effort and risk.
+**Design decision:** keep visitor creative activities separate from server-side shop and CRM records. Validate notebook behavior rather than assuming private content is transmitted or retained remotely. Treat CRM access and order integrity as distinct evaluation tasks. The alternate Cloudflare path has a separate deployment guide; do not infer identical feature support across hosting paths without testing.
